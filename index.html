@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b25">
+<title>English With Ahmed | Learning Hub</title>
+<style>
+:root{--ink:#17231f;--muted:#64736c;--green:#174b3b;--green2:#236b52;--gold:#d7ad58;--cream:#f6f5ef;--card:#fff;--line:#e5e8e1;--soft:#eaf1eb}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#102b25,#1d5944);color:white;padding:28px 22px 48px}
+.wrap{max-width:1080px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:800;letter-spacing:.2px;font-size:19px}.pill{border:1px solid #ffffff55;border-radius:99px;padding:6px 12px;font-size:12px;color:#e7f2e9}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:34px 0 12px;letter-spacing:-1.3px}.sub{color:#dce9df;max-width:650px;margin:0}
+main{margin:-24px auto 60px;padding:0 20px}.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 25px #173b2910}
+.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.small{font-size:13px;color:var(--muted)}.bar{height:9px;background:#e9eee9;border-radius:99px;overflow:hidden;margin:13px 0 7px}.bar span{display:block;height:100%;width:0;background:var(--green2);border-radius:99px;transition:width .2s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}.stat{background:#f7f8f4;border-radius:12px;padding:12px}.stat strong{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
+h2{font-size:22px;margin:32px 0 14px;letter-spacing:-.3px}h3{font-size:17px;margin:0 0 6px}.muted{color:var(--muted)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;background:var(--green);color:white;font-weight:700;padding:11px 16px;text-decoration:none;cursor:pointer;font-size:14px}.btn:hover{background:var(--green2)}.btn.alt{background:var(--soft);color:var(--green)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.schedule{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.day{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.day b{display:block;font-size:13px}.day span{font-size:12px;color:var(--muted)}
+.weeks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.week{border:1px solid var(--line);border-radius:14px;background:white;overflow:hidden}.week summary{list-style:none;cursor:pointer;padding:15px 17px;display:flex;align-items:center;justify-content:space-between;gap:12px}.week summary::-webkit-details-marker{display:none}.week summary strong{display:block}.week summary small{color:var(--muted)}.week-body{padding:0 17px 16px;border-top:1px solid var(--line)}.lesson-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.lesson{font-size:13px;padding:9px 10px;border-radius:9px;background:#f7f8f4;color:#41534a}.lesson.done{background:#eaf4ec;color:#1b6747}
+.lesson-panel{display:none;margin-top:16px}.lesson-panel.active{display:block}.question{padding:15px;background:#f7f8f4;border-radius:12px;margin:12px 0}.options{display:grid;gap:8px}.options label{display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:9px;background:white;cursor:pointer}.feedback{margin-top:12px;font-weight:650}.footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 15px}
+@media(max-width:720px){.hero-grid{grid-template-columns:1fr}.weeks{grid-template-columns:1fr}.schedule{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(3,1fr)}header{padding-bottom:42px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div class="brand">✦ English With Ahmed</div><div class="pill">16-WEEK ENGLISH PROGRAMME</div></div>
+  <h1>Build confidence.<br>Speak with purpose.</h1>
+  <p class="sub">Your personal English learning hub — everyday communication, career development, and steady progress towards confident B1+ English.</p>
+</div></header>
+<main class="wrap">
+  <section class="hero-grid">
+    <div class="card">
+      <div class="progress-head"><div><div class="small">YOUR LEARNING JOURNEY</div><h3 style="margin-top:4px">Course progress</h3></div><strong id="progressText">0%</strong></div>
+      <div class="bar"><span id="progressBar"></span></div>
+      <div class="small" id="progressDetail">0 of 112 lessons completed</div>
+      <div class="stats">
+        <div class="stat"><strong>16</strong><span>Weeks</span></div>
+        <div class="stat"><strong>45 min</strong><span>Maximum per day</span></div>
+        <div class="stat"><strong>B1+</strong><span>Target level</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="small">YOUR NEXT SESSION</div>
+      <h3 style="font-size:21px;margin:8px 0">Week 1 · Day 1</h3>
+      <p style="margin:0 0 4px"><b>Reading:</b> Football and Real Madrid</p>
+      <p class="small" style="margin:0 0 16px">Read, learn key vocabulary, and check your understanding.</p>
+      <button class="btn" onclick="openLesson()">Open first lesson →</button>
+    </div>
+  </section>
+
+  <h2>Your weekly timetable</h2>
+  <section class="schedule">
+    <div class="day"><b>Monday · Day 1</b><span>Reading</span></div>
+    <div class="day"><b>Tuesday · Day 2</b><span>Listening</span></div>
+    <div class="day"><b>Wednesday · Day 3</b><span>Speaking</span></div>
+    <div class="day"><b>Thursday · Day 4</b><span>Grammar</span></div>
+    <div class="day"><b>Friday · Day 5</b><span>Vocabulary &amp; Spelling</span></div>
+    <div class="day"><b>Saturday · Day 6</b><span>Writing</span></div>
+    <div class="day"><b>Sunday · Day 7</b><span>Weekly review</span></div>
+    <div class="day"><b>Daily · 8:00 PM</b><span>UAE time · up to 45 minutes</span></div>
+  </section>
+
+  <div id="lesson" class="card lesson-panel">
+    <div class="progress-head"><div><div class="small">WEEK 1 · DAY 1 · READING</div><h2 style="margin:4px 0">Football and Real Madrid</h2></div><button class="btn alt" onclick="closeLesson()">Close</button></div>
+    <p class="muted">Today’s goal: understand a short text about a football club and practise useful vocabulary.</p>
+    <h3>Before you read</h3>
+    <p>Think about these questions. You can answer them aloud:</p>
+    <ol><li>Do you follow football?</li><li>Which football team do you support?</li><li>What makes a team successful?</li></ol>
+    <h3>Reading: A team with a winning mentality</h3>
+    <p>Real Madrid is one of the best-known football clubs in the world. The club has a long history and supporters in many countries. Its players train hard, work together, and try to perform well in every competition.</p>
+    <p>Success in football is not only about individual talent. Players need discipline, communication, and teamwork. A strong team also needs good leadership from its coach and captain. When players support each other, they can respond better to difficult moments during a match.</p>
+    <p>Fans often remember important victories, but a team can also learn from a difficult result. Reviewing mistakes, practising regularly, and setting clear goals can help players improve. These habits are useful not only in sport but also at work.</p>
+    <h3>Key vocabulary</h3>
+    <div class="lesson-list">
+      <div class="lesson"><b>supporter</b><br>someone who supports a team</div>
+      <div class="lesson"><b>competition</b><br>an event where people or teams try to win</div>
+      <div class="lesson"><b>discipline</b><br>the ability to follow rules and routines</div>
+      <div class="lesson"><b>leadership</b><br>the skill of guiding a group</div>
+      <div class="lesson"><b>respond</b><br>to react to something</div>
+      <div class="lesson"><b>improve</b><br>to become better</div>
+    </div>
+    <h3 style="margin-top:20px">Check your understanding</h3>
+    <div class="question"><b>1. According to the text, what helps a team succeed?</b><div class="options">
+      <label><input type="radio" name="q1" value="a"> Individual talent only</label>
+      <label><input type="radio" name="q1" value="b"> Discipline, communication, and teamwork</label>
+      <label><input type="radio" name="q1" value="c"> Having the biggest stadium</label>
+    </div></div>
+    <div class="question"><b>2. What can players do after a difficult result?</b><div class="options">
+      <label><input type="radio" name="q2" value="a"> Review mistakes and practise</label>
+      <label><input type="radio" name="q2" value="b"> Stop setting goals</label>
+      <label><input type="radio" name="q2" value="c"> Avoid communicating</label>
+    </div></div>
+    <button class="btn" onclick="checkReading()">Check answers</button><div id="readingFeedback" class="feedback" aria-live="polite"></div>
+    <div style="margin-top:18px"><button class="btn alt" onclick="markComplete()">Mark this lesson complete</button></div>
+  </div>
+
+  <h2>Your 16-week roadmap</h2>
+  <p class="muted">Open a week to see its topic and grammar focus. The first lesson is available now; more lesson pages will be added as we work through the course.</p>
+  <section class="weeks" id="weeks"></section>
+  <div class="card" style="margin-top:20px">
+    <h3>How your course works</h3>
+    <p class="muted">Each class is one focused task at a time. You answer first, then receive corrections, a score, and a short explanation. Your weekly review helps recycle vocabulary and repeated mistakes.</p>
+    <p style="margin-bottom:0"><b>Remember:</b> Your goal is progress, not perfect English on the first try.</p>
+  </div>
+</main>
+<div class="footer">English With Ahmed · Your personal learning journey</div>
+<script>
+const plan=[
+["Football and Real Madrid","Gerunds and infinitives"],
+["Movies and entertainment","Present perfect vs past simple; -ed / -ing adjectives"],
+["Travel and hotels","Future forms: will, going to, present continuous"],
+["Appearance and health","Countable / uncountable nouns and quantifiers · Monthly Test 1"],
+["Food and culture","Comparatives and superlatives"],
+["Technology and social media","Should, must, have to, don’t have to"],
+["Sport and staying healthy","Present perfect continuous; for / since"],
+["School and learning","Past continuous vs past simple · Monthly Test 2"],
+["Jobs and future plans","First and second conditional"],
+["Environment","Passive voice: present and past"],
+["Shopping and money","Relative clauses: who, which, that, where"],
+["Manners and cultures","Reported speech · Monthly Test 3"],
+["Inventions and science","Used to / would"],
+["Cities and places","Wishes and third conditional"],
+["News and media","Modals of possibility: must, might, can’t"],
+["Complete course review","Revision of all grammar · Final test"]
+];
+const days=["Reading","Listening","Speaking","Grammar","Vocabulary & Spelling","Writing","Review"];
+const weeks=document.getElementById("weeks");
+plan.forEach((p,i)=>{
+ const d=document.createElement("details");d.className="week";if(i===0)d.open=true;
+ const summary=document.createElement("summary");
+ summary.innerHTML=`<div><strong>Week ${i+1} · ${p[0]}</strong><small>${p[1]}</small></div><span>⌄</span>`;
+ const body=document.createElement("div");body.className="week-body";
+ const list=document.createElement("div");list.className="lesson-list";
+ days.forEach((day,j)=>{const item=document.createElement("div");item.className="lesson";item.textContent=`Day ${j+1} · ${day}`;list.appendChild(item)});
+ body.appendChild(list);d.append(summary,body);weeks.appendChild(d);
+});
+function openLesson(){document.getElementById("lesson").classList.add("active");document.getElementById("lesson").scrollIntoView({behavior:"smooth",block:"start"})}
+function closeLesson(){document.getElementById("lesson").classList.remove("active")}
+function checkReading(){
+ let score=0; if(document.querySelector('input[name="q1"]:checked')?.value==="b")score++;
+ if(document.querySelector('input[name="q2"]:checked')?.value==="a")score++;
+ document.getElementById("readingFeedback").textContent=`You scored ${score}/2. ${score===2?"Excellent work!": "Review the reading and try again."}`;
+}
+function markComplete(){
+ localStorage.setItem("englishWithAhmedW1D1","done");
+ document.getElementById("readingFeedback").textContent="Lesson marked complete on this device. Well done!";
+ document.getElementById("progressText").textContent="1%";
+ document.getElementById("progressBar").style.width="1%";
+ document.getElementById("progressDetail").textContent="1 of 112 lessons completed";
+}
+if(localStorage.getItem("englishWithAhmedW1D1")==="done")markComplete();
+</script>
+</body></html>
